@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Şar Pastanesi — Sipariş Formu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf6f0;
+    --warm: #f5ede0;
+    --brown: #3d1f0a;
+    --caramel: #c17a3a;
+    --gold: #d4a256;
+    --soft: #e8d5b7;
+    --text: #2a1505;
+    --muted: #8a6a4a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Hero Header */
+  .hero {
+    background: var(--brown);
+    padding: 60px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212,162,86,0.25) 0%, transparent 70%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(212,162,86,0.4);
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 8vw, 64px);
+    color: var(--cream);
+    line-height: 1.1;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero p {
+    color: rgba(250,246,240,0.6);
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    position: relative;
+    margin-top: 12px;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 20px auto 0;
+    position: relative;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .section:nth-child(1) { animation-delay: 0.1s; }
+  .section:nth-child(2) { animation-delay: 0.2s; }
+  .section:nth-child(3) { animation-delay: 0.3s; }
+  .section:nth-child(4) { animation-delay: 0.4s; }
+  .section:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--caramel);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--soft);
+  }
+
+  /* Input Fields */
+  .field {
+    margin-bottom: 16px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.2px;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background: white;
+    border: 1.5px solid var(--soft);
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--caramel);
+    box-shadow: 0 0 0 3px rgba(193,122,58,0.1);
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: #c4a882;
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 480px) {
+    .field-row { grid-template-columns: 1fr; }
+  }
+
+  /* Menu Categories */
+  .category {
+    margin-bottom: 28px;
+  }
+
+  .category-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--brown);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--soft);
+  }
+
+  /* Menu Items */
+  .menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: white;
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    gap: 12px;
+  }
+
+  .menu-item:hover {
+    border-color: var(--soft);
+    background: #fffdf9;
+  }
+
+  .menu-item.selected {
+    border-color: var(--caramel);
+    background: rgba(193,122,58,0.04);
+  }
+
+  .item-info {
+    flex: 1;
+  }
+
+  .item-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .item-price {
+    font-size: 13px;
+    color: var(--caramel);
+    font-weight: 500;
+  }
+
+  .item-qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--soft);
+    background: white;
+    font-size: 16px;
+    color: var(--caramel);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    line-height: 1;
+  }
+
+  .qty-btn:hover {
+    border-color: var(--caramel);
+    background: var(--warm);
+  }
+
+  .qty-num {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    min-width: 20px;
+    text-align: center;
+  }
+
+  /* Order Summary */
+  .summary-box {
+    background: var(--brown);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+
+  .summary-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+
+  .summary-items {
+    min-height: 40px;
+  }
+
+  .summary-empty {
+    color: rgba(250,246,240,0.4);
+    font-size: 14px;
+    font-style: italic;
+  }
+
+  .summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .summary-item-name {
+    font-size: 14px;
+    color: var(--cream);
+  }
+
+  .summary-item-price {
+    font-size: 14px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .total-label {
+    font-size: 13px;
+    color: rgba(250,246,240,0.6);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .total-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--gold);
+  }
+
+  /* Submit Button */
+  .submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--caramel);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn:hover {
+    background: var(--brown);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(61,31,10,0.2);
+  }
+
+  .submit-btn:active {
+    transform: translateY(0);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Success State */
+  .success-state {
+    display: none;
+    text-align: center;
+    padding: 60px 24px;
+  }
+
+  .success-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--brown);
+    margin-bottom: 12px;
+  }
+
+  .success-msg {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Info Banner */
+  .info-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(193,122,58,0.08);
+    border: 1px solid rgba(193,122,58,0.2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .info-banner span:first-child { font-size: 18px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Paket Servis</div>
+  <h1>Şar <em>Pastanesi</em></h1>
+  <p>Tekirdağ'ın tatlı adresi — kapınıza kadar</p>
+  <div class="divider"></div>
+</div>
+
+<div class="container" id="formContainer">
+
+  <div class="info-banner">
+    <span>🕐</span>
+    <span>Teslimat 30-45 dk · Min. sipariş 150 TL · Çalışma saatleri 09:00–21:00</span>
+  </div>
+
+  <!-- Kişisel Bilgiler -->
+  <div class="section">
+    <div class="section-label">Teslimat Bilgileri</div>
+    <div class="field-row">
+      <div class="field">
+        <label>Ad Soyad</label>
+        <input type="text" id="name" placeholder="Adınız Soyadınız">
+      </div>
+      <div class="field">
+        <label>Telefon</label>
+        <input type="tel" id="phone" placeholder="05XX XXX XX XX">
+      </div>
+    </div>
+    <div class="field">
+      <label>Teslimat Adresi</label>
+      <textarea id="address" placeholder="Mahalle, cadde, sokak, bina ve daire numaranızı yazın..."></textarea>
+    </div>
+    <div class="field">
+      <label>Not (isteğe bağlı)</label>
+      <input type="text" id="note" placeholder="Özel istek, pasta üzerine yazı vb.">
+    </div>
+  </div>
+
+  <!-- Menü -->
+  <div class="section">
+    <div class="section-label">Ürünler</div>
+
+    <div class="category">
+      <div class="category-title">🎂 Pastalar</div>
+      <div class="menu-item" data-id="1" data-name="Meyveli Pasta (6-8 kişilik)" data-price="850">
+        <div class="item-info">
+          <div class="item-name">Meyveli Pasta (6-8 kişilik)</div>
+          <div class="item-price">850 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(1,-1,event)">−</button>
+          <span class="qty-num" id="qty-1">0</span>
+          <button class="qty-btn" onclick="change(1,1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="2" data-name="Çilekli Fıstıklı Freze (6-8 kişilik)" data-price="920">
+        <div class="item-info">
+          <div class="item-name">Çilekli Fıstıklı Freze (6-8 kişilik)</div>
+          <div class="item-price">920 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(2,-1,event)">−</button>
+          <span class="qty-num" id="qty-2">0</span>
+          <button class="qty-btn" onclick="change(2,1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="3" data-name="Çikolatalı Freze (4-6 kişilik)" data-price="680">
+        <div class="item-info">
+          <div class="item-name">Çikolatalı Freze (4-6 kişilik)</div>
+          <div class="item-price">680 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(3,-1,event)">−</button>
+          <span class="qty-num" id="qty-3">0</span>
+          <button class="qty-btn" onclick="change(3,1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="4" data-name="Dublin Fıstıklı Pasta (4-6 kişilik)" data-price="740">
+        <div class="item-info">
+          <div class="item-name">Dublin Fıstıklı Pasta (4-6 kişilik)</div>
+          <div class="item-price">740 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(4,-1,event)">−</button>
+          <span class="qty-num" id="qty-4">0</span>
+          <button class="qty-btn" onclick="change(4,1,event)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-title">🍮 Tatlılar</div>
+      <div class="menu-item" data-id="5" data-name="Supangle" data-price="95">
+        <div class="item-info">
+          <div class="item-name">Supangle</div>
+          <div class="item-price">95 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(5,-1,event)">−</button>
+          <span class="qty-num" id="qty-5">0</span>
+          <button class="qty-btn" onclick="change(5,1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="6" data-name="Profiterol" data-price="110">
+        <div class="item-info">
+          <div class="item-name">Profiterol</div>
+          <div class="item-price">110 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(6,-1,event)">−</button>
+          <span class="qty-num" id="qty-6">0</span>
+          <button class="qty-btn" onclick="change(6,1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="7" data-name="Tiramisu" data-price="130">
+        <div class="item-info">
+          <div class="item-name">Tiramisu</div>
+          <div class="item-price">130 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(7,-1,event)">−</button>
+          <span class="qty-num" id="qty-7">0</span>
+          <button class="qty-btn" onclick="change(7,1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="8" data-name="Karamelli Trilece" data-price="95">
+        <div class="item-info">
+          <div class="item-name">Karamelli Trilece</div>
+          <div class="item-price">95 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(8,-1,event)">−</button>
+          <span class="qty-num" id="qty-8">0</span>
+          <button class="qty-btn" onclick="change(8,1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="9" data-name="Cevizli Baklava (4 Adet)" data-price="180">
+        <div class="item-info">
+          <div class="item-name">Cevizli Baklava (4 Adet)</div>
+          <div class="item-price">180 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(9,-1,event)">−</button>
+          <span class="qty-num" id="qty-9">0</span>
+          <button class="qty-btn" onclick="change(9,1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="10" data-name="Fıstıklı Baklava (4 Adet)" data-price="195">
+        <div class="item-info">
+          <div class="item-name">Fıstıklı Baklava (4 Adet)</div>
+          <div class="item-price">195 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(10,-1,event)">−</button>
+          <span class="qty-num" id="qty-10">0</span>
+          <button class="qty-btn" onclick="change(10,1,event)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-title">🍪 Kuru Pastalar & Kurabiyeler</div>
+      <div class="menu-item" data-id="11" data-name="Karışık Tatlı Kuru Pasta (500 gr)" data-price="320">
+        <div class="item-info">
+          <div class="item-name">Karışık Tatlı Kuru Pasta (500 gr)</div>
+          <div class="item-price">320 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(11,-1,event)">−</button>
+          <span class="qty-num" id="qty-11">0</span>
+          <button class="qty-btn" onclick="change(11,1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="12" data-name="Bademli Kurabiye (490 gr)" data-price="340">
+        <div class="item-info">
+          <div class="item-name">Bademli Kurabiye (490 gr)</div>
+          <div class="item-price">340 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(12,-1,event)">−</button>
+          <span class="qty-num" id="qty-12">0</span>
+          <button class="qty-btn" onclick="change(12,1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="13" data-name="Dubai Çikolata (Lokülke)" data-price="580">
+        <div class="item-info">
+          <div class="item-name">Dubai Çikolata (Lokülke)</div>
+          <div class="item-price">580 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(13,-1,event)">−</button>
+          <span class="qty-num" id="qty-13">0</span>
+          <button class="qty-btn" onclick="change(13,1,event)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-title">🥤 İçecekler</div>
+      <div class="menu-item" data-id="14" data-name="Coca Cola (33 cl)" data-price="50">
+        <div class="item-info">
+          <div class="item-name">Coca Cola (33 cl)</div>
+          <div class="item-price">50 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(14,-1,event)">−</button>
+          <span class="qty-num" id="qty-14">0</span>
+          <button class="qty-btn" onclick="change(14,1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="15" data-name="Ayran (27 cl)" data-price="40">
+        <div class="item-info">
+          <div class="item-name">Ayran (27 cl)</div>
+          <div class="item-price">40 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(15,-1,event)">−</button>
+          <span class="qty-num" id="qty-15">0</span>
+          <button class="qty-btn" onclick="change(15,1,event)">+</button>
+        </div>
+      </div>
+      <div class="menu-item" data-id="16" data-name="Su (50 cl)" data-price="25">
+        <div class="item-info">
+          <div class="item-name">Su (50 cl)</div>
+          <div class="item-price">25 TL</div>
+        </div>
+        <div class="item-qty">
+          <button class="qty-btn" onclick="change(16,-1,event)">−</button>
+          <span class="qty-num" id="qty-16">0</span>
+          <button class="qty-btn" onclick="change(16,1,event)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sipariş Özeti -->
+  <div class="section">
+    <div class="section-label">Sipariş Özeti</div>
+    <div class="summary-box">
+      <div class="summary-title">Seçilen Ürünler</div>
+      <div class="summary-items" id="summaryItems">
+        <div class="summary-empty">Henüz ürün seçilmedi</div>
+      </div>
+      <div class="summary-total">
+        <span class="total-label">Toplam</span>
+        <span class="total-amount" id="totalAmount">0 TL</span>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" onclick="submitOrder()">
+      Siparişi Gönder
+    </button>
+  </div>
+
+</div>
+
+<!-- Success -->
+<div class="success-state" id="successState">
+  <div class="success-icon">🎉</div>
+  <div class="success-title">Siparişiniz Alındı!</div>
+  <p class="success-msg">Teşekkürler! Siparişiniz en kısa sürede hazırlanıp<br>adresinize teslim edilecektir.<br><br>Sorularınız için: <strong>0282 XXX XX XX</strong></p>
+</div>
+
+<script>
+  const cart = {};
+  const items = {};
+
+  document.querySelectorAll('.menu-item').forEach(el => {
+    const id = el.dataset.id;
+    items[id] = { name: el.dataset.name, price: parseInt(el.dataset.price) };
+    cart[id] = 0;
+  });
+
+  function change(id, delta, e) {
+    e.stopPropagation();
+    cart[id] = Math.max(0, (cart[id] || 0) + delta);
+    document.getElementById('qty-' + id).textContent = cart[id];
+    const el = document.querySelector(`[data-id="${id}"]`);
+    el.classList.toggle('selected', cart[id] > 0);
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const container = document.getElementById('summaryItems');
+    let html = '';
+    let total = 0;
+
+    for (const id in cart) {
+      if (cart[id] > 0) {
+        const item = items[id];
+        const subtotal = item.price * cart[id];
+        total += subtotal;
+        html += `<div class="summary-item">
+          <span class="summary-item-name">${item.name} x${cart[id]}</span>
+          <span class="summary-item-price">${subtotal.toLocaleString('tr-TR')} TL</span>
+        </div>`;
+      }
+    }
+
+    container.innerHTML = html || '<div class="summary-empty">Henüz ürün seçilmedi</div>';
+    document.getElementById('totalAmount').textContent = total.toLocaleString('tr-TR') + ' TL';
+  }
+
+  function submitOrder() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const address = document.getElementById('address').value.trim();
+
+    if (!name || !phone || !address) {
+      alert('Lütfen ad soyad, telefon ve adres bilgilerinizi doldurun.');
+      return;
+    }
+
+    let hasItem = false;
+    for (const id in cart) { if (cart[id] > 0) { hasItem = true; break; } }
+    if (!hasItem) {
+      alert('Lütfen en az bir ürün seçin.');
+      return;
+    }
+
+    const total = parseInt(document.getElementById('totalAmount').textContent);
+
+    // Show success
+    document.getElementById('formContainer').style.display = 'none';
+    const s = document.getElementById('successState');
+    s.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
